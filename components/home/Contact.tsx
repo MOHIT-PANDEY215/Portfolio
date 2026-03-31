@@ -16,7 +16,7 @@ export default function Contact() {
       })
     }
 
-    if (state.errors && state.errors.length > 0) {
+    if (state.errors && !state.submitting && !state.succeeded) {
       toast.error("Something went wrong", {
         description: "Please try again or email me directly.",
       })
