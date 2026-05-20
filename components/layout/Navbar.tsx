@@ -42,6 +42,7 @@ export default function Navbar() {
     { name: "Blogs", id: "blogs" },
     { name: "Skills", id: "skills" },
     { name: "Experience", id: "experience" },
+    { name: "Resume", id: "profiles" },
     { name: "Contact", id: "contact" },
   ];
 
@@ -51,8 +52,8 @@ export default function Navbar() {
         isScrolled ? "bg-background/80 backdrop-blur-md border-b border-border/40" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+      <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 px-4">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="bg-gradient-to-br from-blue-500 to-purple-600 p-2 rounded-lg group-hover:scale-110 transition-transform">
               <Code2 className="w-5 h-5 text-white" />
@@ -83,13 +84,13 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border/40">
-            <div className="flex flex-col gap-4">
+          <div className="md:hidden py-4 border-t border-border/40 bg-background/90 backdrop-blur-md rounded-lg mt-2 w-full">
+            <div className="flex flex-col gap-4 w-full">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="text-muted-foreground hover:text-foreground transition-colors text-left cursor-pointer"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-left cursor-pointer px-4 "
                 >
                   {link.name}
                 </button>
